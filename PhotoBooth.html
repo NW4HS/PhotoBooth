@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>Photo Booth</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&family=Caveat:wght@600&display=swap">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main>
+            <section class="view" id="view-booth">
+                <header>
+                    <span class="eyebrow">Photo Booth</span>
+                    <h1>Mag pose <em id="booth-name"></em></h1>
+                </header>
+
+                <div class="stage" id="stage">
+                    <canvas id="preview" width="720" height="900" aria-label="Camera preview"></canvas>
+                    <div class="stage-msg" id="stage-msg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.4-2h7l1.4 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/>
+                            <circle cx="12" cy="13" r="3.8"/>
+                        </svg>
+                        <p id="stage-text">Starting the camera...</p>
+                        <label class="btn" id="pick-btn" hidden>
+                            Take a photo
+                            <input type="file" id="file-cam" accept="image/*" capture="user" hidden>
+                        </label>
+                    </div>
+                    <div class="count" id="count" aria-live="assertive"></div>
+                    <div class="flash" id="flash"></div>
+                </div>
+                <div class="filters" id="filters" role="group" aria-label="Filters"></div>
+                <div class="controls">
+                    <button class="shutter" id="shutter" aria-label="Take photo" disabled></button>
+                    <label class="link-btn" tabindex="0" id="upload-label">
+                        Choose a photo nalang
+                        <input type="file" id="file-pick" accept="image/*" hidden>
+                    </label>
+                </div>
+            </section>
+
+            <section class="view" id="view-photo" hidden>
+                <header>
+                    <span class="eyebrow">Fresh from the booth</span>
+                    <h1>Look at <em>you</em></h1>
+                </header>
+                <img class="print" id="print-photo" alt="Your photobooth picture">
+                <div class="btn-row">
+                    <button class="btn" id="dl-photo">Download</button>
+                    <button class="btn ghost" id="again-photo">Take another</button>
+                </div>
+                <p class="status" id="status-photo" role="status"></p>
+            </section>
+
+            <section class="view developing" id="view-developing" hidden>
+                <span class="eyebrow">Developing your photo</span>
+                <h1>Wait, one more thing...</h1>
+            </section>
+
+            <section class="view surprise" id="view-surprise" hidden>
+                <header>
+                    <span class="eyebrow" id="surprise-date"></span>
+                    <h1>Happy Birthday, <em id="surprise-name"></em></h1>
+                </header>
+                <img class="print" id="print-surprise" alt="Your birthday photobooth picture">
+                <article class="letter" id="letter"></article>
+                <div class="btn-row">
+                    <button class="btn" id="dl-surprise">Download photo</button>
+                    <button class="btn ghost" id="again-surprise">Take another</button>
+                </div>
+                <p class="status" id="status-surprise" role="status"></p>
+            </section>
+        </main>
+
+        <canvas id="confetti" hidden></canvas>
+        <script src="script.js"></script>
+    </body>
+</html>
