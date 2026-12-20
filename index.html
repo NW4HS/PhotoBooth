@@ -14,7 +14,7 @@
             <section class="view" id="view-booth">
                 <header>
                     <span class="eyebrow">Photo Booth</span>
-                    <h1>Mag pose <em id="booth-name"></em></h1>
+                    <h1>Mag pose <em id="booth-text"></em></h1>
                 </header>
 
                 <div class="stage" id="stage">
@@ -30,16 +30,50 @@
                             <input type="file" id="file-cam" accept="image/*" capture="user" hidden>
                         </label>
                     </div>
+                    <div class="shot-label" id="shot-label" aria-live="polite"></div>
                     <div class="count" id="count" aria-live="assertive"></div>
                     <div class="flash" id="flash"></div>
                 </div>
                 <div class="filters" id="filters" role="group" aria-label="Filters"></div>
+                <div class="filters layouts" id="layouts" role="group" aria-label="Layouts"></div>
                 <div class="controls">
                     <button class="shutter" id="shutter" aria-label="Take photo" disabled></button>
                     <label class="link-btn" tabindex="0" id="upload-label">
                         Choose a photo nalang
                         <input type="file" id="file-pick" accept="image/*" hidden>
                     </label>
+                </div>
+            </section>
+
+            <section class="view" id="view-edit" hidden>
+                <header>
+                    <span class="eyebrow">Make it yours</span>
+                    <h1>Add some <em>fun</em></h1>
+                </header>
+                <div class="edit-stage" id="edit-stage">
+                    <canvas id="edit-canvas" width="720" height="900" aria-label="Photo editor"></canvas>
+                </div>
+                <div class="item-tools" id="item-tools" hidden>
+                    <button class="chip tool" type="button" id="tool-smaller" aria-label="Smaller">&minus; Smaller</button>
+                    <button class="chip tool" type="button" id="tool-bigger" aria-label="Bigger">+ Bigger</button>
+                    <button class="chip tool" type="button" id="tool-rotate" aria-label="Rotate">&#8635; Rotate</button>
+                    <button class="chip tool" type="button" id="tool-delete" aria-label="Delete">Delete</button>
+                </div>
+                <div class="tabs" role="tablist" aria-label="Edit tools">
+                    <button class="chip" type="button" role="tab" data-tab="stickers" aria-selected="true">Stickers</button>
+                    <button class="chip" type="button" role="tab" data-tab="text" aria-selected="false">Text</button>
+                    <button class="chip" type="button" role="tab" data-tab="frame" aria-selected="false">Frame</button>
+                </div>
+                <div class="panel" id="panel-stickers"></div>
+                <div class="panel text-panel" id="panel-text" hidden>
+                    <input type="text" id="text-input" maxlength="24" placeholder="Type something cute" aria-label="Text to add">
+                    <button class="btn" type="button" id="text-add">Add</button>
+                </div>
+                <div class="panel frame-panel" id="panel-frame" hidden></div>
+                <p class="hint">Tap a sticker to pick it, then drag it where you want.</p>
+                <div class="btn-row">
+                    <button class="btn" id="edit-done">Done</button>
+                    <button class="btn ghost" id="edit-retake">Retake</button>
                 </div>
             </section>
 
